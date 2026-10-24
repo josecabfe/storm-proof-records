@@ -14,7 +14,7 @@ A training and consulting firm (5,100+ alumni, 190+ courses in 11 years) kept pr
 - Checking whether someone had picked up a certificate meant flipping through sheets by hand: ~3 minutes for the current year, twice as long or more if archived.
 - Records were messy: signatures over two rows, wrong years, margin notes, signed slips taped to the back.
 
-**Constraints from the owners:** keep signing on paper; make it a standalone system, independent from all the company’s existing software (not just payments), moving from stored paper sheets to fully digital records; no new software costs.
+**Constraints from management:** keep signing on paper; make it a standalone system, independent from all the company’s existing software (not just payments), moving from stored paper sheets to fully digital records; no new software costs.
 
 ## The solution
 
@@ -34,7 +34,7 @@ A training and consulting firm (5,100+ alumni, 190+ courses in 11 years) kept pr
 | Certificate handovers | 371 | 382 | 438 | ~454 | ~498 | ~163 | **~2,300** |
 
 - Handovers include signatures on the sheet, signed slips and courier deliveries with a tracking number.
-- Transcription, automatic validation (numbering, ID and date formats) and ambiguous cases (~80 in 2024–2026 alone) resolved with the business owner, paper in hand.
+- Transcription, automatic validation (numbering, ID and date formats) and ambiguous cases (~80 in 2024–2026 alone) resolved with management, paper in hand.
 - Business rules applied consistently: date without signature = not picked up; signature without date = picked up on the course's most common date; two dates = the most recent; margin marks = ignored.
 - **0 records lost.** 2021–2026 is done; the remaining years back to 2018 are being loaded with the same process.
 
