@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Storm-Proof Records</title>
 <meta name="description" content="Case study: replacing storm-damaged paper handover logs with a searchable, zero-cost web app on Google Workspace, and migrating ~2,890 historical records. Portfolio project by José Cabral Ferraro.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%230b4f9c%22/%3E%3Cpath d=%22M5 17a11 10 0 0 1 22 0z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M16 17v7a3 3 0 0 0 6 0M16 5v3%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%222.4%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://josecabfe.github.io/storm-proof-records/">
+<meta property="og:title" content="How I rescued storm-damaged records and made them searchable in seconds">
+<meta property="og:description" content="~2,890 handwritten records moved from paper to a zero-cost web app. Case study with an interactive demo.">
+<meta property="og:image" content="https://josecabfe.github.io/storm-proof-records/assets/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How I rescued storm-damaged records and made them searchable in seconds. About 2,890 records digitized, 2021–2026.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -317,6 +327,27 @@
     .chart .cap.wide { margin-left: 112px; }
   }
 
+  /* Phones: demo rows become cards */
+  @media (max-width: 640px) {
+    .demo thead { display: none; }
+    .demo table, .demo tbody { display: block; }
+    .demo tr { display: grid; grid-template-columns: auto auto 1fr auto; column-gap: 12px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line);
+      grid-template-areas: "name name name act" "stat stat stat act" "course no id date"; }
+    .demo td { border: 0; padding: 2px 0; }
+    .demo td:nth-child(1) { grid-area: course; font-size: 14px; }
+    .demo td:nth-child(2) { grid-area: no; font-size: 14px; color: var(--muted); }
+    .demo td:nth-child(2)::before { content: "No. "; }
+    html[lang="es"] .demo td:nth-child(2)::before { content: "N° "; }
+    .demo td.name { grid-area: name; font-size: 17px; }
+    .demo td.col-id { display: block; grid-area: id; font-size: 14px; color: var(--muted); }
+    .demo td:nth-child(5) { grid-area: stat; }
+    .demo td.col-date { display: block; grid-area: date; justify-self: end; font-size: 14px; color: var(--muted); }
+    .demo td:nth-child(7) { grid-area: act; justify-self: end; }
+    .demo td:nth-child(7) .btn:not(.primary) { padding-right: 0; }
+    .demo .status { white-space: normal; }
+    .demo tr:has(td[colspan]) { display: block; }
+  }
+
   /* ---------- Language switch (EN / ES) ---------- */
   html[lang="es"] .i-en, html:not([lang="es"]) .i-es { display: none !important; }
   .lang-switch {
@@ -351,13 +382,13 @@
       <p class="byline">José Cabral Ferraro · <span class="i-en">Process &amp; Systems Specialist</span><span class="i-es">Especialista en Procesos y Sistemas</span> · <a href="https://www.linkedin.com/in/jose-cabral-ferraro/">LinkedIn</a></p>
       <div class="stats i-en">
         <div class="stat"><p class="n">~2,890</p><p class="l">handwritten records digitized, <strong>2021–2026</strong></p></div>
-        <div class="stat"><p class="n">~2,300</p><p class="l">certificate handovers linked to their signed proof</p></div>
+        <div class="stat"><p class="n">~2,300</p><p class="l">certificate handovers linked to their proof of delivery</p></div>
         <div class="stat"><p class="n">Seconds</p><p class="l">to find a record, <strong style="white-space:nowrap">down from ~3 min</strong></p></div>
         <div class="stat"><p class="n">0</p><p class="l">records lost, at <strong>$0</strong> extra software cost</p></div>
       </div>
       <div class="stats i-es">
         <div class="stat"><p class="n">~2.890</p><p class="l">registros escritos a mano digitalizados, <strong>2021–2026</strong></p></div>
-        <div class="stat"><p class="n">~2.300</p><p class="l">entregas de certificados vinculadas a su comprobante firmado</p></div>
+        <div class="stat"><p class="n">~2.300</p><p class="l">entregas de certificados vinculadas a su comprobante</p></div>
         <div class="stat"><p class="n">Segundos</p><p class="l">para encontrar un registro, <strong style="white-space:nowrap">antes ~3 min</strong></p></div>
         <div class="stat"><p class="n">0</p><p class="l">registros perdidos, con <strong>$0</strong> de software extra</p></div>
       </div>
@@ -450,11 +481,11 @@
     <div class="inner">
       <div class="center i-en">
         <h2>Try it <span class="accent">yourself.</span></h2>
-        <p class="sub"><span class="q">“Who still hasn’t picked up their certificate?”</span>A small copy of the search screen, with made-up people. Search a name or ID, open a signature, or <strong>register a pending handover.</strong></p>
+        <p class="sub"><span class="q">“Who still hasn’t picked up their certificate?”</span>A small copy of the search screen, with made-up people. The 25-02 records come from the paper sheet shown further down. Search a name or ID, open a signature, or <strong>register a pending handover.</strong></p>
       </div>
       <div class="center i-es">
         <h2>Probalo <span class="accent">vos mismo.</span></h2>
-        <p class="sub"><span class="q">“¿Quién todavía no retiró su certificado?”</span>Una copia chica de la pantalla de búsqueda, con personas inventadas. Buscá un nombre o cédula, abrí una firma o <strong>registrá una entrega pendiente.</strong></p>
+        <p class="sub"><span class="q">“¿Quién todavía no retiró su certificado?”</span>Una copia chica de la pantalla de búsqueda, con personas inventadas. Los registros del curso 25-02 salen de la planilla en papel que se ve más abajo. Buscá un nombre o cédula, abrí una firma o <strong>registrá una entrega pendiente.</strong></p>
       </div>
       <div class="tile demo">
         <div class="demo-bar">
@@ -510,15 +541,15 @@
         <div class="ba">
           <div class="paper-wrap">
             <div class="paper" id="paper">
-              <p class="paper-title"><span class="i-en">Certificate handover · Course 25-07</span><span class="i-es">Entrega de certificados · Curso 25-07</span></p>
+              <p class="paper-title"><span class="i-en">Certificate handover · Course 25-02</span><span class="i-es">Entrega de certificados · Curso 25-02</span></p>
               <table>
                 <thead><tr><th><span class="i-en">No.</span><span class="i-es">N°</span></th><th><span class="i-en">Full name</span><span class="i-es">Nombre y apellido</span></th><th><span class="i-en">ID</span><span class="i-es">CI</span></th><th><span class="i-en">Date</span><span class="i-es">Fecha</span></th><th><span class="i-en">Signature</span><span class="i-es">Firma</span></th></tr></thead>
                 <tbody>
-                  <tr><td>1</td><td>L. Benítez</td><td>3.456.781</td><td><span class="hand circled">12/03/24</span></td><td class="sigcell" data-sig="Lucía Benítez"></td></tr>
-                  <tr><td>2</td><td>M. Ríos</td><td>4.902.335</td><td><span class="hand">12/03/25</span></td><td class="sigcell" data-sig="Martín Ríos" data-tall="1"></td></tr>
-                  <tr><td>3</td><td>D. Acosta</td><td>5.118.064</td><td><span class="hand">12/03/25</span></td><td class="sigcell"></td></tr>
-                  <tr><td>4</td><td>C. Giménez</td><td>4.377.590</td><td><span class="hand strike">05/03</span><br><span class="hand">19/03/25</span></td><td class="sigcell" data-sig="Carla Giménez"></td></tr>
-                  <tr><td>5</td><td>P. Ortiz</td><td>3.809.152</td><td></td><td class="sigcell" data-sig="Pablo Ortiz"></td></tr>
+                  <tr><td>1</td><td>Lucía Benítez</td><td>3.456.781</td><td><span class="hand circled">12/03/24</span></td><td class="sigcell" data-sig="Lucía Benítez"></td></tr>
+                  <tr><td>2</td><td>Martín Ríos</td><td>4.902.335</td><td><span class="hand">12/03/25</span></td><td class="sigcell" data-sig="Martín Ríos" data-tall="1"></td></tr>
+                  <tr><td>3</td><td>Diego Acosta</td><td>5.118.064</td><td><span class="hand">12/03/25</span></td><td class="sigcell"></td></tr>
+                  <tr><td>4</td><td>Carla Giménez</td><td>4.377.590</td><td><span class="hand strike">05/03</span><br><span class="hand">19/03/25</span></td><td class="sigcell" data-sig="Carla Giménez"></td></tr>
+                  <tr><td>5</td><td>Daniel Vera</td><td>4.730.268</td><td></td><td class="sigcell" data-sig="Daniel Vera"></td></tr>
                 </tbody>
               </table>
             </div>
@@ -531,7 +562,7 @@
                 <tr><td><span class="num-badge">2</span>Martín Ríos</td><td>Picked up · 12/03/2025</td><td class="rule">Signature spills into row 3, but belongs to row 2.</td></tr>
                 <tr><td><span class="num-badge">3</span>Diego Acosta</td><td><span class="before">Not picked up</span></td><td class="rule">Date but no signature = not picked up.</td></tr>
                 <tr><td><span class="num-badge">4</span>Carla Giménez</td><td>Picked up · 19/03/2025</td><td class="rule">Two dates = the most recent one.</td></tr>
-                <tr><td><span class="num-badge">5</span>Pablo Ortiz</td><td>Picked up · 12/03/2025</td><td class="rule">Signature but no date = the course’s most common date.</td></tr>
+                <tr><td><span class="num-badge">5</span>Daniel Vera</td><td>Picked up · 12/03/2025</td><td class="rule">Signature but no date = the course’s most common date.</td></tr>
               </tbody>
             </table>
             <table class="clean i-es">
@@ -541,7 +572,7 @@
                 <tr><td><span class="num-badge">2</span>Martín Ríos</td><td>Retiró · 12/03/2025</td><td class="rule">La firma invade la fila 3, pero es de la fila 2.</td></tr>
                 <tr><td><span class="num-badge">3</span>Diego Acosta</td><td><span class="before">No retiró</span></td><td class="rule">Fecha sin firma = no retiró.</td></tr>
                 <tr><td><span class="num-badge">4</span>Carla Giménez</td><td>Retiró · 19/03/2025</td><td class="rule">Dos fechas = la más reciente.</td></tr>
-                <tr><td><span class="num-badge">5</span>Pablo Ortiz</td><td>Retiró · 12/03/2025</td><td class="rule">Firma sin fecha = la fecha más común del curso.</td></tr>
+                <tr><td><span class="num-badge">5</span>Daniel Vera</td><td>Retiró · 12/03/2025</td><td class="rule">Firma sin fecha = la fecha más común del curso.</td></tr>
               </tbody>
             </table>
             <p class="hint"><span class="i-en">Ticks and dashes in the margins were ignored.</span><span class="i-es">Las tildes y rayas en los márgenes se ignoraron.</span></p>
@@ -760,16 +791,19 @@
 
   // ---------- Demo data (fictional) ----------
   var people = [
-    { g: "26-03", n: 1, first: "Ana", last: "Torres", id: "4.218.390", st: "slip", date: "2026-04-14", by: "desk" },
-    { g: "26-03", n: 2, first: "Bruno", last: "Medina", id: "5.067.112", st: "courier", date: "2026-04-16", track: "70-4418" },
-    { g: "26-03", n: 3, first: "Camila", last: "Rojas", id: "3.991.457", st: "pending" },
-    { g: "26-03", n: 4, first: "Daniel", last: "Vera", id: "4.730.268", st: "slip", date: "2026-04-14", by: "desk" },
-    { g: "26-03", n: 5, first: "Elena", last: "Duarte", id: "5.302.845", st: "slip", date: "2026-04-21", by: "colleague" },
-    { g: "26-03", n: 6, first: "Federico", last: "Sosa", id: "4.115.903", st: "pending" },
-    { g: "25-11", n: 1, first: "Gabriela", last: "Núñez", id: "3.874.226", st: "sheet", date: "2025-11-28", page: 1 },
-    { g: "25-11", n: 2, first: "Hugo", last: "Ferreira", id: "4.659.071", st: "sheet", date: "2025-11-28", page: 1 },
-    { g: "25-11", n: 3, first: "Ana Lucía", last: "Benítez", id: "5.240.618", st: "pending" },
-    { g: "25-11", n: 4, first: "Iván", last: "Cáceres", id: "4.583.907", st: "void", date: "2025-11-28" }
+    // Same people and numbers as the payments demo; 25-02 is the recreated paper sheet below, already migrated
+    { g: "26-08", n: 1, first: "Ana", last: "Torres", id: "4.218.390", st: "slip", date: "2026-11-17", by: "desk" },
+    { g: "26-08", n: 2, first: "Bruno", last: "Medina", id: "5.067.112", st: "courier", date: "2026-11-19", track: "70-4418" },
+    { g: "26-08", n: 3, first: "Camila", last: "Rojas", id: "3.991.457", st: "pending" },
+    { g: "26-08", n: 4, first: "Daniel", last: "Vera", id: "4.730.268", st: "slip", date: "2026-11-17", by: "desk" },
+    { g: "26-07", n: 1, first: "Elena", last: "Duarte", id: "5.302.845", st: "slip", date: "2026-11-10", by: "colleague" },
+    { g: "26-07", n: 2, first: "Federico", last: "Sosa", id: "4.115.903", st: "pending" },
+    { g: "26-07", n: 3, first: "Gabriela", last: "Núñez", id: "3.874.226", st: "void", date: "2026-11-10" },
+    { g: "25-02", n: 1, first: "Lucía", last: "Benítez", id: "3.456.781", st: "sheet", date: "2025-03-12", page: 1, raw: "12/03/24" },
+    { g: "25-02", n: 2, first: "Martín", last: "Ríos", id: "4.902.335", st: "sheet", date: "2025-03-12", page: 1, raw: "12/03/25" },
+    { g: "25-02", n: 3, first: "Diego", last: "Acosta", id: "5.118.064", st: "pending", raw: "12/03/25" },
+    { g: "25-02", n: 4, first: "Carla", last: "Giménez", id: "4.377.590", st: "sheet", date: "2025-03-19", page: 1, raw: "19/03/25" },
+    { g: "25-02", n: 5, first: "Daniel", last: "Vera", id: "4.730.268", st: "sheet", date: "2025-03-12", page: 1, raw: "" }
   ];
   var initial = JSON.stringify(people), timer, openView = -1, busy = false;
   function LABEL(st) {
@@ -811,8 +845,8 @@
     }).join("") || '<tr><td colspan="7" class="muted" style="text-align:center;padding:24px">' + T("No one found. Try “Ana”, “Rojas” or 4730.", "No se encontró a nadie. Probá “Ana”, “Rojas” o 4730.") + "</td></tr>";
     var groups = Object.keys(list.reduce(function (o, p) { o[p.g] = 1; return o; }, {})).length;
     countEl.textContent = LANG === "es"
-      ? list.length + (list.length === 1 ? " persona encontrada" : " personas encontradas") + " en " + groups + (groups === 1 ? " curso" : " cursos") + " · sistema real: ~2.890 registros de 2021–2026, y creciendo"
-      : list.length + (list.length === 1 ? " person" : " people") + " found across " + groups + " course" + (groups === 1 ? "" : "s") + " · real system: ~2,890 records from 2021–2026, and growing";
+      ? list.length + (list.length === 1 ? " registro encontrado" : " registros encontrados") + " en " + groups + (groups === 1 ? " curso" : " cursos") + " · sistema real: ~2.890 registros de 2021–2026, y creciendo"
+      : list.length + (list.length === 1 ? " record" : " records") + " found across " + groups + " course" + (groups === 1 ? "" : "s") + " · real system: ~2,890 records from 2021–2026, and growing";
   }
 
   function slipSvg(p) {
@@ -834,6 +868,20 @@
       '<g transform="translate(80,104)">' + sigSvg(name, 180, 56).replace(/<\/?svg[^>]*>/g, "") + "</g></svg>";
   }
 
+  // Scan of the original paper sheet, with the person's row highlighted
+  function sheetSvg(p) {
+    var f = ' font-family="system-ui,sans-serif"', h = '<svg class="slip" viewBox="0 0 320 180" role="img" aria-label="' + T("Scan of the original paper sheet (fictional)", "Escaneo de la planilla original en papel (ficticia)") + '">' +
+      '<rect width="320" height="180" fill="#fbf8ef"/><text x="12" y="20" font-size="10" font-weight="700" fill="#333"' + f + ">" + T("Certificate handover · Course ", "Entrega de certificados · Curso ") + p.g + "</text>";
+    JSON.parse(initial).filter(function (r) { return r.g === p.g; }).forEach(function (r, k) {
+      var y = 32 + k * 28;
+      h += '<rect x="8" y="' + y + '" width="304" height="28" fill="' + (r.n === p.n ? "#fff0b3" : "none") + '" stroke="#999" stroke-width=".7"/>' +
+        '<text x="14" y="' + (y + 18) + '" font-size="10" fill="#333"' + f + ">" + r.n + '</text><text x="30" y="' + (y + 18) + '" font-size="10" fill="#333"' + f + ">" + esc(r.first + " " + r.last) + "</text>" +
+        '<text x="136" y="' + (y + 19) + '" font-size="15" fill="#1d3270" font-family="Caveat,cursive">' + r.raw + "</text>" +
+        (r.st === "sheet" ? '<g transform="translate(210,' + (y - 1) + ')">' + sigSvg(r.first + " " + r.last, 80, 30).replace(/<\/?svg[^>]*>/g, "") + "</g>" : "");
+    });
+    return h + "</svg>";
+  }
+
   function view(i) {
     var p = people[i], html;
     openView = i;
@@ -845,10 +893,10 @@
       var note = p.st === "sheet"
         ? "<p>" + T("Signed on the <strong>original paper sheet</strong>. Linked to the scan of page ", "Firmó en la <strong>planilla original en papel</strong>. Vinculado al escaneo de la página ") + p.page + ".</p>"
         : p.st === "void" ? '<p class="before">' + T("This record was voided. The photo is kept, never deleted.", "Este registro se anuló. La foto se conserva, nunca se borra.") + "</p>"
-        : "<p>" + T("Handed over by: ", "Entregado por: ") + "<strong>" + esc(BY(p.by)) + "</strong></p>";
-      html = '<div class="card"><div class="panel-inner">' + slipSvg(p) + '<div class="panel-text"><p class="label-caps">' + T("Signature photo", "Foto de la firma") + "</p><p><strong>" +
+        : "<p>" + (p.by === "colleague" ? T("Picked up by: ", "Retirado por: ") : T("Handed over by: ", "Entregado por: ")) + "<strong>" + esc(BY(p.by)) + "</strong></p>";
+      html = '<div class="card"><div class="panel-inner">' + (p.st === "sheet" ? sheetSvg(p) : slipSvg(p)) + '<div class="panel-text"><p class="label-caps">' + (p.st === "sheet" ? T("Scanned sheet", "Planilla escaneada") : T("Signature photo", "Foto de la firma")) + "</p><p><strong>" +
         esc(p.first + " " + p.last) + "</strong> · " + T("course ", "curso ") + p.g + " · " + T("no. ", "n° ") + p.n + "</p><p>" + fmt(p.date) + "</p>" + note +
-        '<p class="muted">' + T("Saved in Drive as", "Guardada en Drive como") + '</p><p class="file">' + T("Signatures", "Firmas") + "/20" + p.g.slice(0, 2) + "/" + p.g + "/" + esc(fileName(p)) + '</p><p class="muted">~240 KB</p>' +
+        '<p class="muted">' + T("Saved in Drive as", "Guardada en Drive como") + '</p><p class="file">' + T("Signatures", "Firmas") + "/20" + p.g.slice(0, 2) + "/" + p.g + "/" + esc(p.st === "sheet" ? p.g + T(" - page ", " - página ") + p.page + ".jpg" : fileName(p)) + '</p><p class="muted">~240 KB</p>' +
         '<button class="btn" data-close>' + T("Close", "Cerrar") + "</button></div></div></div>";
     }
     panel.innerHTML = html; panel.classList.add("open");
@@ -884,6 +932,7 @@
     var b = e.target.closest("button"); if (!b) return;
     if (b.dataset.view) view(+b.dataset.view);
     if (b.dataset.reg) register(+b.dataset.reg);
+    panel.scrollIntoView({ block: "nearest", behavior: "smooth" });
   });
   panel.addEventListener("click", function (e) { if (e.target.closest("[data-close]")) { panel.classList.remove("open"); openView = -1; } });
   q.addEventListener("input", function () { render(); });
@@ -895,7 +944,7 @@
   });
 
   onLang.push(function () {
-    q.placeholder = T("Search by name or ID, e.g. “Ana” or 4218", "Buscar por nombre o cédula, ej. “Ana” o 4218");
+    q.placeholder = T("Search by name or ID, e.g. “Daniel” or 4218", "Buscar por nombre o cédula, ej. “Daniel” o 4218");
     q.setAttribute("aria-label", T("Search by name or ID number", "Buscar por nombre o número de cédula"));
     render();
     if (openView >= 0 && !busy) view(openView);

@@ -8,6 +8,10 @@ A training and consulting firm (5,100+ alumni, 190+ courses in 11 years) kept pr
 
 ---
 
+[![The demo: search a person and see every course, with the scanned signature](assets/dashboard.png)](https://josecabfe.github.io/storm-proof-records/?lang=en)
+
+*The interactive demo, with fictional data.*
+
 ## The problem
 
 - Paper sheets were the only proof of delivery. During an El Niño season, the strongest hailstorm in years (tennis-ball-sized hail) broke parts of the office roof, and leaking water soaked and stained the sheets kept closest at hand.
