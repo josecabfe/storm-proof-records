@@ -1,10 +1,10 @@
 # How I rescued storm-damaged records and made them searchable in seconds
 
-**Case study: a zero-cost web app that keeps a team's paper routine but stores every signature in the cloud, plus the migration of ~2,890 handwritten records (and counting).**
+**Case study: a web app that lets a team keep signing on paper and saves a photo of every signature in the cloud, with no extra software cost. I also moved ~2,890 handwritten records into it, and more are on the way.**
 
 ### [▶ Read the case study and try the demo](https://josecabfe.github.io/storm-proof-records/?lang=en) · [Versión en español](https://josecabfe.github.io/storm-proof-records/?lang=es)
 
-A training and consulting firm (5,100+ alumni, 190+ courses in 11 years) kept proof of every certificate handover on paper, until the strongest hailstorm in years broke parts of the office roof and rainwater soaked the sheets kept closest at hand. Finding a record used to take ~3 minutes, or 6+ if the sheet was archived. Now it takes seconds.
+A training and consulting firm (5,100+ alumni, 190+ courses in 11 years) kept proof of every certificate handover on paper. Then the strongest hailstorm in years broke parts of the office roof, and rainwater soaked some of the sheets. Finding a record used to take ~3 minutes, or 6+ if the sheet was archived. Now it takes seconds.
 
 ---
 
@@ -16,9 +16,9 @@ A training and consulting firm (5,100+ alumni, 190+ courses in 11 years) kept pr
 
 - Paper sheets were the only proof of delivery. During an El Niño season, the strongest hailstorm in years (tennis-ball-sized hail) broke parts of the office roof, and leaking water soaked and stained the sheets kept closest at hand.
 - Checking whether someone had picked up a certificate meant flipping through sheets by hand: ~3 minutes for the current year, twice as long or more if archived.
-- Records were messy: signatures over two rows, wrong years, margin notes, signed slips taped to the back.
+- The records were messy, with signatures over two rows, wrong years, notes in the margins and signed slips taped to the back.
 
-**Constraints from management:** keep signing on paper; make it a standalone system, independent from all the company’s existing software (not just payments), moving from stored paper sheets to fully digital records; no new software costs.
+**Constraints from management:** keep signing on paper; make it a separate system that doesn't depend on any of the company’s existing software; move the stored paper sheets to digital records; no new software costs.
 
 ## The solution
 
@@ -57,7 +57,7 @@ Google Apps Script (JavaScript) · Google Sheets · Google Drive · HTML/CSS/JS 
 
 ---
 
-*Real project at my current job. Our clients trust us with their personal information, so no names, ID numbers or screenshots of the real system are shown. The demo data and the recreated sheet are fictional and were generated with AI. Numbers are rounded.*
+*Real project at my current job. To protect our clients' personal information, I don't show names, ID numbers or screenshots of the real system. The demo data and the recreated sheet are fictional and were generated with AI. Numbers are rounded.*
 
 *Another project for the same team: [How I optimized a payment process from 5 minutes to under 1](https://josecabfe.github.io/payments-invoicing-case-study/)*
 
